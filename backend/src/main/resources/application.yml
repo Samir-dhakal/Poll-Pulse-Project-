@@ -1,0 +1,33 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/pollpulse2
+    username: postgres
+    password: samir
+    driver-class-name: org.postgresql.Driver
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+      continue-on-error: false
+
+  jackson:
+    serialization:
+      WRITE_DATES_AS_TIMESTAMPS: false
+
+logging:
+  level:
+    root: INFO
+    org.springframework.jdbc.core.JdbcTemplate: INFO
+    org.springframework.jdbc.core.StatementCreatorUtils: WARN
+
+app:
+  frontend-origin: http://localhost:5173
+
+jwt:
+  secret: your-256-bit-secret-key-must-be-at-least-32-characters-long-for-security
+  expiration: 86400000
+
+
